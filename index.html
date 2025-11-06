@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Karthikeyan Dhanapal — Cloud Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Base reveal animations */
+    :root{
+      --blue:#2563eb;
+      --cyan:#06b6d4;
+    }
+    .reveal{opacity:0;transform:translateY(18px) scale(.98);transition:opacity .68s cubic-bezier(.2,.9,.2,1),transform .68s cubic-bezier(.2,.9,.2,1);will-change:opacity,transform}
+    .reveal.revealed{opacity:1;transform:translateY(0) scale(1)}
+    .slide-left{transform:translateX(-30px) scale(.98)}
+    .slide-right{transform:translateX(30px) scale(.98)}
+    .zoom-in{transform:scale(.95)}
+    .reveal.revealed.slide-left,.reveal.revealed.slide-right,.reveal.revealed.zoom-in{transform:translateX(0) scale(1)}
+    html{scroll-behavior:smooth}
+
+    /* Modern enhancements */
+    .glass-effect{background:rgba(255,255,255,0.25);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18)}
+    .gradient-text{background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .floating{animation:float 6s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0px)}50%{transform:translateY(-10px)}}
+    .skill-badge{transition:all 0.3s ease;cursor:pointer}
+    .skill-badge:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 8px 25px rgba(0,0,0,0.15)}
+    
+    /* Hero 3D Box */
+    .hero-3d-box{background:linear-gradient(135deg,#7c3aed,#ec4899);transform-style:preserve-3d;box-shadow:0 25px 50px rgba(124,58,237,0.3),inset 0 1px 0 rgba(255,255,255,0.1)}
+    .hero-3d-box::before{content:'';position:absolute;top:-10px;left:-10px;right:-10px;bottom:-10px;background:linear-gradient(45deg,#3b82f6,#06b6d4,#8b5cf6,#3b82f6);z-index:-1;filter:blur(20px);opacity:0.7;animation:glow 3s ease-in-out infinite alternate}
+    @keyframes glow{0%{opacity:0.5}100%{opacity:0.8}}
+
+    /* Gradient glow for buttons and accents */
+    .gc-button{position:relative;overflow:hidden}
+    .gc-button::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--blue),var(--cyan));opacity:0;transform:scale(.9);transition:opacity .35s,transform .35s;border-radius:inherit;filter:blur(8px)}
+    .gc-button:hover::before{opacity:.18;transform:scale(1)}
+    .gc-button:active{transform:translateY(1px)}
+    .gc-button .label{position:relative;z-index:2}
+
+    /* Card glow */
+    .card{transition:transform .45s cubic-bezier(.2,.9,.2,1),box-shadow .45s;}
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(6,182,212,0.12),0 6px 12px rgba(37,99,235,0.08)}
+    .card:hover .card-border{box-shadow:0 6px 30px rgba(6,182,212,0.08) inset}
+
+    .card-img{transition:transform .6s cubic-bezier(.2,.9,.2,1),filter .6s}
+    .card:hover .card-img{transform:scale(1.06) translateY(-6px);filter:contrast(1.03) saturate(1.02)}
+
+    /* Animated section divider */
+    .section-divider{height:4px;border-radius:999px;background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),transparent);background-size:200% 100%;animation:slideGlow 2.6s linear infinite}
+    @keyframes slideGlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    .divider-wrap{opacity:0;transform:translateY(6px);transition:opacity .6s, transform .6s}
+    .divider-wrap.visible{opacity:1;transform:translateY(0)}
+
+    /* Lightbox styles */
+    .lightbox-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:60;opacity:0;pointer-events:none;transition:opacity .28s ease}
+    .lightbox-backdrop.open{opacity:1;pointer-events:auto}
+    .lightbox-card{max-width:92vw;max-height:86vh;border-radius:12px;overflow:hidden;transform:scale(.96);transition:transform .28s cubic-bezier(.2,.9,.2,1),opacity .28s}
+    .lightbox-backdrop.open .lightbox-card{transform:scale(1)}
+
+    /* Close button */
+    .lb-close{position:absolute;right:10px;top:10px;background:linear-gradient(90deg,var(--blue),var(--cyan));width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:999px;color:#fff;box-shadow:0 6px 18px rgba(6,182,212,0.18);}
+
+    /* Responsive tweaks */
+    @media (min-width:768px){.hero-badge{width:220px;height:220px}}
+    @media (max-width:420px){.card-img{height:160px}}
+  </style>
+</head>
+<body class="bg-black text-white antialiased">
+  <!-- NAVBAR -->
+  <nav class="fixed w-full z-40 top-0">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex items-center justify-between h-16 bg-transparent px-4">
+        <a href="#hero" class="flex items-center gap-3">
+          <div class="hidden md:block">
+            <div class="text-lg font-semibold text-blue-400">KARTHIKEYAN DHANAPAL</div>
+            <div class="text-xs text-gray-300">Cloud Engineer</div>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-6 font-medium text-white">
+          <a href="#about" class="hover:text-blue-700 transition-colors">About</a>
+          <a href="#skills" class="hover:text-blue-700 transition-colors">Skills</a>
+          <a href="#projects" class="hover:text-blue-700 transition-colors">Projects</a>
+          <a href="#experience" class="hover:text-blue-700 transition-colors">Experience</a>
+          <a href="#contact" class="hover:text-blue-700 transition-colors">Contact</a>
+        </div>
+
+        <div class="md:hidden">
+          <button id="mobileBtn" class="p-2 rounded-md text-white hover:bg-white/20 focus:outline-none">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-md shadow-lg rounded-lg mt-2">
+      <div class="px-6 py-4 flex flex-col gap-3 text-slate-700">
+        <a href="#about" class="py-2 hover:text-blue-700 transition-colors">About</a>
+        <a href="#skills" class="py-2 hover:text-blue-700 transition-colors">Skills</a>
+        <a href="#projects" class="py-2 hover:text-blue-700 transition-colors">Projects</a>
+        <a href="#experience" class="py-2 hover:text-blue-700 transition-colors">Experience</a>
+        <a href="#contact" class="py-2 hover:text-blue-700 transition-colors">Contact</a>
+        <a href="Karthikeyan-D-Resume.pdf" download class="py-2 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-md text-center gc-button"><span class="label">Download Resume</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="hero" class="min-h-screen flex items-center">
+    <div class="max-w-6xl mx-auto px-6 py-12">
+      <div class="hero-3d-box p-12 grid md:grid-cols-2 gap-8 items-center relative overflow-hidden">
+        <div class="reveal slide-left flex items-center justify-center p-6">
+          <div class="relative floating">
+            <img src="karthikeyan-photo.jpg" alt="Karthikeyan Dhanapal" class="hero-badge w-48 h-80 md:w-64 md:h-80 rounded-full object-cover shadow-2xl border-4 border-white" />
+          </div>
+        </div>
+
+        <div class="reveal slide-right p-4">
+          <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-4">Karthikeyan Dhanapal</h1>
+          <p class="text-xl text-white max-w-xl leading-relaxed mb-4">Building Scalable Futures in the Cloud</p>
+          <div class="flex flex-wrap gap-2 mb-8">
+            <span class="skill-badge px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">AWS</span>
+            <span class="skill-badge px-3 py-1 bg-cyan-100 text-cyan-700 rounded-full text-sm font-medium">Azure</span>
+            <span class="skill-badge px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Linux</span>
+            <span class="skill-badge px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">Networking</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 mb-6">
+            <a href="mailto:karthikeyand056@gmail.com" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 gc-button">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+              </svg>
+              <span class="label font-semibold">Email Me</span>
+            </a>
+            <a href="Karthikeyan-D-Resume.pdf" download class="inline-flex items-center gap-2 px-6 py-3 bg-white border-2 border-blue-600 text-blue-600 rounded-lg shadow-lg hover:bg-blue-600 hover:text-white transform hover:-translate-y-1 transition-all duration-300 gc-button">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+              </svg>
+              <span class="label font-semibold">Download Resume</span>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-4 text-sm text-gray-300">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+              </svg>
+              <span><strong>Location:</strong> Coimbatore, India</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+              </svg>
+              <span><strong>Phone:</strong> +91 90803 36873</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="max-w-5xl mx-auto px-6 py-16">
+    <div class="reveal text-center" style="transition-delay:120ms;">
+      <h2 class="text-3xl font-bold gradient-text mb-4">About Me</h2>
+      <div class="divider-wrap mb-8"><div class="section-divider mx-auto w-24"></div></div>
+      <p class="text-lg text-gray-300 leading-relaxed max-w-3xl mx-auto">I am a passionate Cloud Engineer with hands-on expertise in AWS, Azure, and Red Hat Linux. I specialize in designing and managing scalable, secure cloud environments with a focus on automation, security, and performance optimization. I love building resilient systems that scale with business needs and enjoy bridging gaps between infrastructure and engineering teams.</p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="bg-black py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12 reveal" style="transition-delay:140ms;">
+        <h2 class="text-3xl font-bold gradient-text mb-4">Technical Expertise</h2>
+        <div class="divider-wrap mb-6"><div class="section-divider mx-auto w-24"></div></div>
+        <p class="text-gray-400 max-w-2xl mx-auto">Comprehensive cloud and infrastructure skills built through hands-on experience and continuous learning</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- AWS Cloud -->
+        <div class="reveal bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300" style="transition-delay:160ms;">
+          <div class="w-12 h-12 bg-gradient-to-br from-orange-400 to-red-500 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-800 mb-3">AWS Cloud</h3>
+          <div class="space-y-2">
+            <span class="skill-badge inline-block px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs font-medium">EC2</span>
+            <span class="skill-badge inline-block px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs font-medium ml-1">S3</span>
+            <span class="skill-badge inline-block px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs font-medium ml-1">RDS</span>
+            <span class="skill-badge inline-block px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs font-medium ml-1">VPC</span>
+            <span class="skill-badge inline-block px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs font-medium ml-1">IAM</span>
+            <span class="skill-badge inline-block px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs font-medium ml-1">ALB/NLB</span>
+          </div>
+        </div>
+        
+        <!-- Azure -->
+        <div class="reveal bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300" style="transition-delay:180ms;">
+          <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M2 5a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 002 2H4a2 2 0 01-2-2V5zm3 1h6v4H5V6zm6 6H5v2h6v-2z" clip-rule="evenodd"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-800 mb-3">Microsoft Azure</h3>
+          <div class="space-y-2">
+            <span class="skill-badge inline-block px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-medium">Virtual Machines</span>
+            <span class="skill-badge inline-block px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-medium ml-1">VNet</span>
+            <span class="skill-badge inline-block px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-medium ml-1">Entra ID</span>
+            <span class="skill-badge inline-block px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-medium ml-1">Hub & Spoke</span>
+          </div>
+        </div>
+        
+        <!-- Linux -->
+        <div class="reveal bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300" style="transition-delay:200ms;">
+          <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 0l-2 2a1 1 0 101.414 1.414L8 10.414l1.293 1.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-800 mb-3">Linux & DevOps</h3>
+          <div class="space-y-2">
+            <span class="skill-badge inline-block px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">RHEL</span>
+            <span class="skill-badge inline-block px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium ml-1">Ansible</span>
+            <span class="skill-badge inline-block px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium ml-1">Apache</span>
+            <span class="skill-badge inline-block px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium ml-1">SSH</span>
+            <span class="skill-badge inline-block px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium ml-1">SAMBA</span>
+          </div>
+        </div>
+        
+        <!-- Networking -->
+        <div class="reveal bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300" style="transition-delay:220ms;">
+          <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M7 2a1 1 0 00-.707 1.707L7 4.414v3.758a1 1 0 01-.293.707l-4 4C.817 14.769 2.156 18 4.828 18h10.343c2.673 0 4.012-3.231 2.122-5.121l-4-4A1 1 0 0113 8.172V4.414l.707-.707A1 1 0 0013 2H7zm2 6.172V4h2v4.172a3 3 0 00.879 2.12l1.027 1.028a4 4 0 00-2.171.102l-.47.156a4 4 0 01-2.53 0l-.563-.187a1.993 1.993 0 00-.114-.035l1.063-1.063A3 3 0 009 8.172z" clip-rule="evenodd"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-800 mb-3">Networking</h3>
+          <div class="space-y-2">
+            <span class="skill-badge inline-block px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs font-medium">CCNA</span>
+            <span class="skill-badge inline-block px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs font-medium ml-1">VLAN</span>
+            <span class="skill-badge inline-block px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs font-medium ml-1">Routing</span>
+            <span class="skill-badge inline-block px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs font-medium ml-1">NAT</span>
+            <span class="skill-badge inline-block px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs font-medium ml-1">DHCP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="max-w-7xl mx-auto px-6 py-16">
+    <div class="text-center mb-12 reveal" style="transition-delay:240ms;">
+      <h2 class="text-3xl font-bold gradient-text mb-4">Featured Projects</h2>
+      <div class="divider-wrap mb-6"><div class="section-divider mx-auto w-24"></div></div>
+      <p class="text-slate-600 max-w-2xl mx-auto">Real-world cloud infrastructure projects showcasing scalable, secure, and automated solutions</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <article class="reveal card bg-white rounded-2xl shadow-xl overflow-hidden group" style="transition-delay:260ms;">
+        <div class="relative overflow-hidden">
+          <img src="aws.png" alt="AWS Project" class="card-img w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" data-full="aws.png" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute top-4 right-4">
+            <span class="px-3 py-1 bg-orange-500 text-white rounded-full text-xs font-semibold">AWS</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="font-bold text-xl text-slate-800 mb-3 group-hover:text-blue-600 transition-colors">AWS 3-Tier Architecture</h3>
+          <p class="text-slate-600 mb-4 leading-relaxed">Designed and deployed a scalable three-tier architecture with EC2 web tier, RDS database tier, ALB load balancing, VPC subnets, and IAM-based access controls.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs font-medium">EC2</span>
+            <span class="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs font-medium">RDS</span>
+            <span class="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs font-medium">ALB</span>
+            <span class="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs font-medium">VPC</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="reveal card bg-white rounded-2xl shadow-xl overflow-hidden group" style="transition-delay:280ms;">
+        <div class="relative overflow-hidden">
+          <img src="azure.png" alt="Azure Project" class="card-img w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" data-full="azure.png" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute top-4 right-4">
+            <span class="px-3 py-1 bg-blue-500 text-white rounded-full text-xs font-semibold">Azure</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="font-bold text-xl text-slate-800 mb-3 group-hover:text-blue-600 transition-colors">Azure Hub-Spoke Network</h3>
+          <p class="text-slate-600 mb-4 leading-relaxed">Built a Hub & Spoke network topology with centralized connectivity, deployed VMs, and configured Entra ID for secure identity management.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-medium">VNet</span>
+            <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-medium">Entra ID</span>
+            <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-medium">Peering</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="reveal card bg-white rounded-2xl shadow-xl overflow-hidden group" style="transition-delay:300ms;">
+        <div class="relative overflow-hidden">
+          <img src="linux.jpeg" alt="Linux Automation Project" class="card-img w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" data-full="linux.jpeg" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute top-4 right-4">
+            <span class="px-3 py-1 bg-green-500 text-white rounded-full text-xs font-semibold">Linux</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="font-bold text-xl text-slate-800 mb-3 group-hover:text-blue-600 transition-colors">Linux Automation Suite</h3>
+          <p class="text-slate-600 mb-4 leading-relaxed">Automated server provisioning and configuration using Ansible playbooks, ensuring idempotent deployments for Apache web servers on RHEL.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">RHEL</span>
+            <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">Ansible</span>
+            <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">Apache</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="bg-black py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12 reveal" style="transition-delay:320ms;">
+        <h2 class="text-3xl font-bold gradient-text mb-4">Professional Experience</h2>
+        <div class="divider-wrap mb-6"><div class="section-divider mx-auto w-24"></div></div>
+      </div>
+      
+      <div class="relative">
+        <!-- Timeline line -->
+        <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-400 to-cyan-400 hidden md:block"></div>
+        
+        <div class="space-y-8">
+          <div class="reveal flex items-start gap-6" style="transition-delay:340ms;">
+            <div class="hidden md:flex w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full items-center justify-center text-white font-bold shadow-lg flex-shrink-0">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 flex-1">
+              <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-3">
+                <h3 class="text-xl font-bold text-slate-800">Transactional Analyst</h3>
+                <span class="text-sm text-blue-600 font-semibold bg-blue-100 px-3 py-1 rounded-full mt-2 md:mt-0">Dec 2023 – Aug 2024</span>
+              </div>
+              <p class="text-blue-600 font-semibold mb-3">Integra Global Solutions</p>
+              <p class="text-slate-600 leading-relaxed">Processed U.S.-based financial transactions ensuring GAAP compliance, handled complex reconciliations, and collaborated with cross-functional accounting teams to maintain accuracy and regulatory standards.</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm">GAAP Compliance</span>
+                <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm">Financial Analysis</span>
+                <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm">Reconciliation</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="reveal flex items-start gap-6" style="transition-delay:360ms;">
+            <div class="hidden md:flex w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-500 rounded-full items-center justify-center text-white font-bold shadow-lg flex-shrink-0">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 flex-1">
+              <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-3">
+                <h3 class="text-xl font-bold text-slate-800">Customer Support Executive</h3>
+                <span class="text-sm text-green-600 font-semibold bg-green-100 px-3 py-1 rounded-full mt-2 md:mt-0">Oct 2020 – Oct 2021</span>
+              </div>
+              <p class="text-green-600 font-semibold mb-3">Cummins Authorized Dealer</p>
+              <p class="text-slate-600 leading-relaxed">Provided comprehensive customer support for industrial generators, coordinated between engineering teams and clients to troubleshoot complex technical issues and ensure rapid resolution.</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm">Technical Support</span>
+                <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm">Client Relations</span>
+                <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm">Problem Solving</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications" class="max-w-6xl mx-auto px-6 py-16">
+    <div class="text-center mb-12 reveal" style="transition-delay:380ms;">
+      <h2 class="text-3xl font-bold gradient-text mb-4">Certifications & Training</h2>
+      <div class="divider-wrap mb-6"><div class="section-divider mx-auto w-24"></div></div>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="reveal bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-orange-500" style="transition-delay:400ms;">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6 text-orange-600" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-slate-800">AWS Cloud Computing</h3>
+        </div>
+        <p class="text-slate-600 text-sm">Comprehensive training in AWS services and cloud architecture</p>
+      </div>
+      
+      <div class="reveal bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-blue-500" style="transition-delay:420ms;">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-slate-800">Microsoft Azure Admin</h3>
+        </div>
+        <p class="text-slate-600 text-sm">Azure administration and cloud infrastructure management</p>
+      </div>
+      
+      <div class="reveal bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500" style="transition-delay:440ms;">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-slate-800">Red Hat Enterprise Linux</h3>
+        </div>
+        <p class="text-slate-600 text-sm">Advanced Linux system administration and automation</p>
+      </div>
+      
+      <div class="reveal bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-purple-500" style="transition-delay:460ms;">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-slate-800">Cisco CCNA</h3>
+        </div>
+        <p class="text-slate-600 text-sm">Network fundamentals and Cisco routing & switching</p>
+      </div>
+      
+      <div class="reveal bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-indigo-500" style="transition-delay:480ms;">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6 text-indigo-600" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-slate-800">Microsoft MCSE</h3>
+        </div>
+        <p class="text-slate-600 text-sm">Microsoft Certified System Engineer certification</p>
+      </div>
+      
+      <div class="reveal bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-cyan-500" style="transition-delay:500ms;">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 bg-cyan-100 rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6 text-cyan-600" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-slate-800">Hardware & OS</h3>
+        </div>
+        <p class="text-slate-600 text-sm">Bharathiar University - Hardware maintenance certification</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="bg-gradient-to-br from-blue-600 via-blue-700 to-cyan-600 text-white py-16 relative overflow-hidden">
+    <div class="absolute inset-0 bg-black/20"></div>
+    <div class="relative max-w-5xl mx-auto px-6 text-center">
+      <div class="reveal mb-8" style="transition-delay:520ms;">
+        <h2 class="text-4xl font-bold mb-4">Let's Build Something Amazing Together</h2>
+        <p class="text-xl text-blue-100 max-w-2xl mx-auto">Ready to discuss your next cloud infrastructure project? I'd love to hear from you.</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8 mb-12">
+        <div class="reveal bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transition-all duration-300" style="transition-delay:540ms;">
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+              <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold mb-2">Email</h3>
+          <a href="mailto:karthikeyand056@gmail.com" class="text-blue-200 hover:text-white transition-colors">karthikeyand056@gmail.com</a>
+        </div>
+        
+        <div class="reveal bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transition-all duration-300" style="transition-delay:560ms;">
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold mb-2">Phone</h3>
+          <p class="text-blue-200">+91 90803 36873</p>
+        </div>
+        
+        <div class="reveal bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transition-all duration-300" style="transition-delay:580ms;">
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold mb-2">Location</h3>
+          <p class="text-blue-200">Coimbatore, India</p>
+        </div>
+      </div>
+      
+      <div class="reveal" style="transition-delay:600ms;">
+        <a href="Karthikeyan-D-Resume.pdf" download class="inline-flex items-center gap-3 bg-white text-blue-700 px-8 py-4 rounded-xl font-bold text-lg shadow-2xl hover:shadow-3xl transform hover:-translate-y-2 transition-all duration-300 gc-button">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+          </svg>
+          <span class="label">Download My Resume</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center text-sm text-gray-400 py-8 bg-black">
+    <p>© 2025 Karthikeyan Dhanapal — Cloud Engineer | Built with passion for cloud technology</p>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox-backdrop" aria-hidden="true">
+    <div class="lightbox-card relative">
+      <button id="lbClose" class="lb-close" aria-label="Close">✕</button>
+      <img id="lbImg" src="" alt="Preview" class="w-full h-auto max-h-[82vh] object-contain bg-black" />
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobileBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking on links
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // IntersectionObserver for reveals & divider visibility
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => obs.observe(r));
+
+    // Divider wrap reveal
+    const dividers = document.querySelectorAll('.divider-wrap');
+    const divObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    dividers.forEach(d => divObs.observe(d));
+
+    // Nav link active highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 140;
+      sections.forEach(sec => {
+        if (sec.offsetTop <= scrollPos && (sec.offsetTop + sec.offsetHeight) > scrollPos) {
+          navLinks.forEach(a => a.classList.remove('text-blue-700', 'font-bold'));
+          const active = document.querySelector('nav a[href="#' + sec.id + '"]');
+          if (active) active.classList.add('text-blue-700', 'font-bold');
+        }
+      });
+    });
+
+    // Lightbox logic
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbClose = document.getElementById('lbClose');
+    
+    document.querySelectorAll('.card-img').forEach(img => {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', () => {
+        const src = img.getAttribute('data-full') || img.src;
+        lbImg.src = src;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    
+    const closeLB = () => {
+      lightbox.classList.remove('open');
+      lbImg.src = '';
+      document.body.style.overflow = '';
+    };
+    
+    lbClose.addEventListener('click', closeLB);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLB();
+    });
+
+    // Accessibility: close on ESC
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLB();
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
